@@ -1,0 +1,290 @@
+
+<style>
+  *{box-sizing:border-box;margin:0;padding:0}
+  .page{background:#111010;border-radius:12px;overflow:hidden;font-family:var(--font-sans)}
+
+  .navbar{background:#111010;border-bottom:0.5px solid #2a2820;padding:0 24px;height:52px;display:flex;align-items:center;justify-content:space-between}
+  .nav-logo{font-size:15px;font-weight:500;color:#C9A84C;letter-spacing:.12em}
+  .nav-links{display:flex;gap:20px}
+  .nav-link{font-size:12px;color:#8a8880;cursor:pointer}
+  .nav-link.active{color:#C9A84C}
+  .nav-right{display:flex;gap:14px;align-items:center}
+  .nav-icon{width:16px;height:16px;display:flex;flex-direction:column;justify-content:center;gap:3px;cursor:pointer}
+  .nav-icon span{display:block;height:1px;background:#8a8880;border-radius:1px}
+  .nav-cart{font-size:11px;color:#C9A84C;border:0.5px solid #C9A84C;padding:3px 10px;border-radius:20px;cursor:pointer}
+
+  .hero-strip{background:#1a1810;padding:10px 24px;display:flex;align-items:center;justify-content:space-between}
+  .hero-title{font-size:11px;color:#8a8880;letter-spacing:.08em}
+  .hero-sort{display:flex;gap:6px}
+  .sort-btn{font-size:11px;color:#8a8880;padding:3px 10px;border-radius:10px;border:0.5px solid #2a2820;cursor:pointer;background:transparent}
+  .sort-btn.active{color:#C9A84C;border-color:#C9A84C}
+
+  .layout{display:flex;gap:0}
+
+  .sidebar{width:160px;flex-shrink:0;background:#151412;padding:16px 14px;border-right:0.5px solid #2a2820}
+  .filter-title{font-size:10px;font-weight:500;color:#C9A84C;letter-spacing:.1em;text-transform:uppercase;margin-bottom:12px}
+  .filter-group{margin-bottom:16px}
+  .filter-group-name{font-size:11px;color:#6a6860;margin-bottom:8px;letter-spacing:.05em}
+  .filter-items{display:flex;flex-direction:column;gap:5px}
+  .filter-item{display:flex;align-items:center;gap:7px;cursor:pointer}
+  .filter-check{width:12px;height:12px;border-radius:2px;border:0.5px solid #3a3830;background:transparent;flex-shrink:0}
+  .filter-check.on{background:#C9A84C;border-color:#C9A84C}
+  .filter-label{font-size:11px;color:#8a8880}
+  .filter-label.on{color:#e0d8c0}
+  .size-grid{display:grid;grid-template-columns:1fr 1fr;gap:4px}
+  .size-pill{font-size:11px;text-align:center;padding:4px 0;border-radius:4px;border:0.5px solid #2a2820;color:#8a8880;cursor:pointer}
+  .size-pill.on{border-color:#C9A84C;color:#C9A84C}
+  .price-range{margin-top:6px}
+  .price-labels{display:flex;justify-content:space-between;margin-bottom:4px}
+  .price-label{font-size:10px;color:#6a6860}
+  .price-bar{height:2px;background:#2a2820;border-radius:1px;position:relative}
+  .price-fill{height:2px;background:#C9A84C;border-radius:1px;width:65%;margin-left:15%}
+
+  .catalog{flex:1;padding:16px}
+  .prod-grid{display:grid;grid-template-columns:repeat(3,1fr);gap:12px}
+
+  .prod-card{background:#1a1810;border-radius:8px;border:0.5px solid #2a2820;overflow:hidden;cursor:pointer}
+  .prod-card:hover .prod-img-wrap{opacity:.9}
+  .prod-img-wrap{aspect-ratio:3/4;background:#222018;display:flex;align-items:center;justify-content:center;position:relative}
+  .prod-img-placeholder{width:100%;height:100%;display:flex;align-items:center;justify-content:center}
+  .prod-silhouette{opacity:.18}
+  .prod-badge{position:absolute;top:8px;left:8px;font-size:9px;padding:2px 7px;border-radius:10px;font-weight:500}
+  .badge-new{background:#C9A84C;color:#111010}
+  .badge-sale{background:#8B2020;color:#F5C4B3}
+  .prod-info{padding:10px 10px 12px}
+  .prod-name{font-size:12px;font-weight:500;color:#e0d8c0;margin-bottom:3px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+  .prod-cat{font-size:10px;color:#6a6860;margin-bottom:6px}
+  .prod-bottom{display:flex;align-items:center;justify-content:space-between}
+  .prod-price{font-size:13px;font-weight:500;color:#C9A84C}
+  .prod-price-old{font-size:10px;color:#5a5850;text-decoration:line-through;margin-left:4px}
+  .prod-sizes{display:flex;gap:3px}
+  .prod-size{font-size:9px;color:#6a6860;border:0.5px solid #2a2820;border-radius:3px;padding:1px 4px}
+  .prod-size.avail{color:#8a8880;border-color:#3a3830}
+
+  .add-btn{width:100%;margin-top:8px;padding:7px 0;background:transparent;border:0.5px solid #C9A84C;border-radius:4px;font-size:11px;color:#C9A84C;cursor:pointer;letter-spacing:.06em}
+  .add-btn:hover{background:#C9A84C22}
+
+  .pagination{display:flex;justify-content:center;gap:6px;padding:16px 0 4px}
+  .page-btn{width:28px;height:28px;border-radius:4px;border:0.5px solid #2a2820;background:transparent;font-size:12px;color:#8a8880;cursor:pointer;display:flex;align-items:center;justify-content:center}
+  .page-btn.active{border-color:#C9A84C;color:#C9A84C}
+</style>
+
+<div class="page">
+  <h2 class="sr-only">Mockup halaman katalog toko fashion premium</h2>
+
+  <div class="navbar">
+    <div class="nav-logo">AURUM</div>
+    <div class="nav-links">
+      <div class="nav-link">Beranda</div>
+      <div class="nav-link active">Koleksi</div>
+      <div class="nav-link">Tentang</div>
+      <div class="nav-link">Kontak</div>
+    </div>
+    <div class="nav-right">
+      <div class="nav-icon"><span></span><span></span><span></span></div>
+      <div class="nav-cart">Keranjang (2)</div>
+    </div>
+  </div>
+
+  <div class="hero-strip">
+    <div class="hero-title">Menampilkan 18 produk</div>
+    <div class="hero-sort">
+      <div class="sort-btn active">Terbaru</div>
+      <div class="sort-btn">Terlaris</div>
+      <div class="sort-btn">Harga &uarr;</div>
+      <div class="sort-btn">Harga &darr;</div>
+    </div>
+  </div>
+
+  <div class="layout">
+    <div class="sidebar">
+      <div class="filter-title">Filter</div>
+
+      <div class="filter-group">
+        <div class="filter-group-name">Kategori</div>
+        <div class="filter-items">
+          <div class="filter-item"><div class="filter-check on"></div><div class="filter-label on">Semua</div></div>
+          <div class="filter-item"><div class="filter-check"></div><div class="filter-label">Atasan</div></div>
+          <div class="filter-item"><div class="filter-check"></div><div class="filter-label">Bawahan</div></div>
+          <div class="filter-item"><div class="filter-check"></div><div class="filter-label">Outer</div></div>
+          <div class="filter-item"><div class="filter-check"></div><div class="filter-label">Dress</div></div>
+        </div>
+      </div>
+
+      <div class="filter-group">
+        <div class="filter-group-name">Ukuran</div>
+        <div class="size-grid">
+          <div class="size-pill">XS</div>
+          <div class="size-pill on">S</div>
+          <div class="size-pill on">M</div>
+          <div class="size-pill">L</div>
+          <div class="size-pill">XL</div>
+          <div class="size-pill">XXL</div>
+        </div>
+      </div>
+
+      <div class="filter-group">
+        <div class="filter-group-name">Harga</div>
+        <div class="price-range">
+          <div class="price-labels">
+            <div class="price-label">Rp 50rb</div>
+            <div class="price-label">Rp 500rb</div>
+          </div>
+          <div class="price-bar"><div class="price-fill"></div></div>
+        </div>
+      </div>
+
+      <div class="filter-group">
+        <div class="filter-group-name">Warna</div>
+        <div style="display:flex;flex-wrap:wrap;gap:5px;margin-top:2px">
+          <div style="width:16px;height:16px;border-radius:50%;background:#1a1a1a;border:1.5px solid #C9A84C"></div>
+          <div style="width:16px;height:16px;border-radius:50%;background:#f5f0e8;border:0.5px solid #3a3830"></div>
+          <div style="width:16px;height:16px;border-radius:50%;background:#8B6F47;border:0.5px solid #3a3830"></div>
+          <div style="width:16px;height:16px;border-radius:50%;background:#2C3E50;border:0.5px solid #3a3830"></div>
+          <div style="width:16px;height:16px;border-radius:50%;background:#6B3A3A;border:0.5px solid #3a3830"></div>
+        </div>
+      </div>
+    </div>
+
+    <div class="catalog">
+      <div class="prod-grid">
+
+        <div class="prod-card">
+          <div class="prod-img-wrap">
+            <div class="prod-img-placeholder">
+              <svg class="prod-silhouette" width="60" height="80" viewBox="0 0 60 80"><rect x="18" y="0" width="24" height="20" rx="4" fill="#C9A84C"/><path d="M8 20 Q18 16 30 18 Q42 16 52 20 L56 40 L44 40 L44 80 L16 80 L16 40 L4 40 Z" fill="#C9A84C"/></svg>
+            </div>
+            <div class="prod-badge badge-new">Baru</div>
+          </div>
+          <div class="prod-info">
+            <div class="prod-name">Kemeja Linen Premium</div>
+            <div class="prod-cat">Atasan</div>
+            <div class="prod-bottom">
+              <div><span class="prod-price">Rp 285.000</span></div>
+              <div class="prod-sizes">
+                <div class="prod-size avail">S</div>
+                <div class="prod-size avail">M</div>
+                <div class="prod-size avail">L</div>
+              </div>
+            </div>
+            <button class="add-btn" onclick="sendPrompt('Buatkan mockup halaman detail produk untuk Kemeja Linen Premium ↗')">+ Keranjang</button>
+          </div>
+        </div>
+
+        <div class="prod-card">
+          <div class="prod-img-wrap">
+            <div class="prod-img-placeholder">
+              <svg class="prod-silhouette" width="55" height="80" viewBox="0 0 55 80"><ellipse cx="27" cy="8" rx="12" ry="8" fill="#C9A84C"/><path d="M10 20 Q27 14 44 20 L48 80 L6 80 Z" fill="#C9A84C"/></svg>
+            </div>
+            <div class="prod-badge badge-sale">Sale</div>
+          </div>
+          <div class="prod-info">
+            <div class="prod-name">Maxi Dress Satin</div>
+            <div class="prod-cat">Dress</div>
+            <div class="prod-bottom">
+              <div><span class="prod-price">Rp 320.000</span><span class="prod-price-old">450.000</span></div>
+              <div class="prod-sizes">
+                <div class="prod-size avail">M</div>
+                <div class="prod-size avail">L</div>
+              </div>
+            </div>
+            <button class="add-btn" onclick="sendPrompt('Buatkan mockup halaman detail produk untuk Maxi Dress Satin ↗')">+ Keranjang</button>
+          </div>
+        </div>
+
+        <div class="prod-card">
+          <div class="prod-img-wrap">
+            <div class="prod-img-placeholder">
+              <svg class="prod-silhouette" width="60" height="80" viewBox="0 0 60 80"><rect x="10" y="0" width="40" height="50" rx="4" fill="#C9A84C"/><rect x="15" y="50" width="13" height="30" rx="2" fill="#C9A84C"/><rect x="32" y="50" width="13" height="30" rx="2" fill="#C9A84C"/></svg>
+            </div>
+          </div>
+          <div class="prod-info">
+            <div class="prod-name">Wide Leg Trousers</div>
+            <div class="prod-cat">Bawahan</div>
+            <div class="prod-bottom">
+              <div><span class="prod-price">Rp 210.000</span></div>
+              <div class="prod-sizes">
+                <div class="prod-size avail">S</div>
+                <div class="prod-size avail">M</div>
+                <div class="prod-size avail">XL</div>
+              </div>
+            </div>
+            <button class="add-btn" onclick="sendPrompt('Buatkan mockup halaman detail produk untuk Wide Leg Trousers ↗')">+ Keranjang</button>
+          </div>
+        </div>
+
+        <div class="prod-card">
+          <div class="prod-img-wrap">
+            <div class="prod-img-placeholder">
+              <svg class="prod-silhouette" width="70" height="75" viewBox="0 0 70 75"><path d="M5 10 L20 5 L35 15 L50 5 L65 10 L65 75 L5 75 Z" fill="#C9A84C"/><rect x="20" y="5" width="30" height="12" rx="3" fill="#C9A84C"/></svg>
+            </div>
+            <div class="prod-badge badge-new">Baru</div>
+          </div>
+          <div class="prod-info">
+            <div class="prod-name">Blazer Structured</div>
+            <div class="prod-cat">Outer</div>
+            <div class="prod-bottom">
+              <div><span class="prod-price">Rp 490.000</span></div>
+              <div class="prod-sizes">
+                <div class="prod-size avail">S</div>
+                <div class="prod-size avail">M</div>
+              </div>
+            </div>
+            <button class="add-btn" onclick="sendPrompt('Buatkan mockup halaman detail produk untuk Blazer Structured ↗')">+ Keranjang</button>
+          </div>
+        </div>
+
+        <div class="prod-card">
+          <div class="prod-img-wrap">
+            <div class="prod-img-placeholder">
+              <svg class="prod-silhouette" width="55" height="80" viewBox="0 0 55 80"><path d="M14 0 L41 0 L48 80 L7 80 Z" fill="#C9A84C"/></svg>
+            </div>
+          </div>
+          <div class="prod-info">
+            <div class="prod-name">Midi Skirt Pleated</div>
+            <div class="prod-cat">Bawahan</div>
+            <div class="prod-bottom">
+              <div><span class="prod-price">Rp 175.000</span></div>
+              <div class="prod-sizes">
+                <div class="prod-size avail">XS</div>
+                <div class="prod-size avail">S</div>
+                <div class="prod-size avail">M</div>
+              </div>
+            </div>
+            <button class="add-btn" onclick="sendPrompt('Buatkan mockup halaman detail produk untuk Midi Skirt Pleated ↗')">+ Keranjang</button>
+          </div>
+        </div>
+
+        <div class="prod-card">
+          <div class="prod-img-wrap">
+            <div class="prod-img-placeholder">
+              <svg class="prod-silhouette" width="60" height="80" viewBox="0 0 60 80"><rect x="18" y="0" width="24" height="18" rx="4" fill="#C9A84C"/><path d="M10 18 Q30 14 50 18 L54 80 L6 80 Z" fill="#C9A84C"/></svg>
+            </div>
+            <div class="prod-badge badge-sale">Sale</div>
+          </div>
+          <div class="prod-info">
+            <div class="prod-name">Knit Turtleneck</div>
+            <div class="prod-cat">Atasan</div>
+            <div class="prod-bottom">
+              <div><span class="prod-price">Rp 195.000</span><span class="prod-price-old">260.000</span></div>
+              <div class="prod-sizes">
+                <div class="prod-size avail">M</div>
+                <div class="prod-size avail">L</div>
+                <div class="prod-size avail">XL</div>
+              </div>
+            </div>
+            <button class="add-btn" onclick="sendPrompt('Buatkan mockup halaman detail produk untuk Knit Turtleneck ↗')">+ Keranjang</button>
+          </div>
+        </div>
+
+      </div>
+
+      <div class="pagination">
+        <div class="page-btn active">1</div>
+        <div class="page-btn">2</div>
+        <div class="page-btn">3</div>
+        <div class="page-btn">&rsaquo;</div>
+      </div>
+    </div>
+  </div>
+</div>

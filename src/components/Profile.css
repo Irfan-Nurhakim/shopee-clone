@@ -1,0 +1,75 @@
+.profile-page { width: 100%; background: #111010; min-height: 90vh; padding-bottom: 50px; }
+
+/* Header Profil */
+.profile-header {
+  background: #1a1810;
+  padding: 60px 20px;
+  text-align: center;
+  border-bottom: 0.5px solid #2a2820;
+}
+
+.avatar-circle {
+  width: 80px; height: 80px;
+  background: #C9A84C;
+  color: #111010;
+  font-size: 2rem;
+  font-weight: bold;
+  border-radius: 50%;
+  display: flex; align-items: center; justify-content: center;
+  margin: 0 auto 15px;
+}
+
+.profile-header h2 { color: #fff; font-size: 1.4rem; letter-spacing: 1px; margin-bottom: 5px; }
+.profile-header p { color: #6a6860; font-size: 12px; margin-bottom: 20px; }
+
+.btn-edit-profile {
+  background: transparent;
+  border: 0.5px solid #C9A84C;
+  color: #C9A84C;
+  padding: 8px 20px;
+  font-size: 10px;
+  letter-spacing: 1px;
+  cursor: pointer;
+}
+
+/* Konten Profil */
+.profile-content { padding: 40px 5%; max-width: 800px; margin: 0 auto; }
+.profile-section { margin-bottom: 40px; }
+.section-title { 
+  color: #C9A84C; font-size: 11px; letter-spacing: 2px; 
+  margin-bottom: 20px; border-bottom: 0.5px solid #2a2820; padding-bottom: 10px;
+}
+
+/* Kartu Pesanan */
+.order-card {
+  background: #151412;
+  border: 1px solid #2a2820;
+  padding: 15px;
+  border-radius: 4px;
+  display: flex; flex-direction: column; gap: 10px;
+}
+.order-info { display: flex; justify-content: space-between; font-size: 11px; }
+.order-id { color: #e0d8c0; font-weight: bold; }
+.order-status { 
+  font-size: 9px; padding: 3px 8px; border-radius: 10px; width: fit-content;
+  background: rgba(201, 168, 76, 0.1); color: #C9A84C;
+}
+.order-total { color: #fff; font-size: 12px; font-weight: bold; }
+
+/* Daftar Pengaturan */
+.settings-list { list-style: none; padding: 0; }
+.settings-list li {
+  padding: 15px 0;
+  border-bottom: 0.5px solid #2a2820;
+  color: #8a8880;
+  font-size: 13px;
+  cursor: pointer;
+  display: flex; justify-content: space-between;
+}
+.settings-list li::after { content: '›'; color: #C9A84C; font-size: 1.5rem; }
+.logout-text { color: #8B2020 !important; }
+.logout-text::after { display: none; }
+
+@media (min-width: 768px) {
+  .profile-header { padding: 80px 20px; }
+}

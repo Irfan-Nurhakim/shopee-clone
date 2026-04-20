@@ -1,0 +1,165 @@
+/* --- RESET & BASE STYLES --- */
+* {
+  margin: 0;
+  padding: 0;
+  box-sizing: border-box;
+  font-family: 'Inter', sans-serif;
+}
+
+body {
+  background-color: #111010;
+  color: #fff;
+  overflow-x: hidden;
+}
+
+/* --- NAVBAR UTAMA --- */
+.navbar-custom {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  padding: 0 5%;
+  height: 70px;
+  background: rgba(17, 16, 16, 0.98);
+  border-bottom: 0.5px solid #2a2820;
+  position: sticky;
+  top: 0;
+  z-index: 2000;
+}
+
+/* Tombol Hamburger (Sembunyi di Desktop) */
+.nav-mobile-btn {
+  display: none;
+  color: #C9A84C;
+  cursor: pointer;
+  transition: 0.3s;
+}
+
+.nav-logo-custom {
+  font-size: 1.4rem;
+  font-weight: bold;
+  letter-spacing: 4px;
+  color: #C9A84C;
+  cursor: pointer;
+}
+
+/* --- MENU TENGAH (DESKTOP) --- */
+.nav-links-custom {
+  display: flex;
+  gap: 30px;
+}
+
+.nav-link-custom {
+  font-size: 11px;
+  text-transform: uppercase;
+  letter-spacing: 2px;
+  color: #8a8880;
+  cursor: pointer;
+  transition: 0.3s;
+  font-weight: 500;
+}
+
+.nav-link-custom:hover, .nav-link-custom.active {
+  color: #C9A84C;
+}
+
+/* --- NAVIGASI KANAN --- */
+.nav-right {
+  display: flex;
+  align-items: center;
+  gap: 20px;
+}
+
+.nav-icon-btn {
+  position: relative;
+  color: #8a8880;
+  cursor: pointer;
+  transition: 0.3s;
+  display: flex;
+  align-items: center;
+}
+
+.nav-icon-btn:hover, .active-icon {
+  color: #C9A84C;
+}
+
+.cart-badge {
+  position: absolute;
+  top: -6px;
+  right: -8px;
+  background: #C9A84C;
+  color: #111010;
+  font-size: 9px;
+  font-weight: bold;
+  width: 16px;
+  height: 16px;
+  border-radius: 50%;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+}
+
+/* --- RESPONSIVE SMARTPHONE (KRUSIAL) --- */
+@media (max-width: 768px) {
+  .navbar-custom {
+    padding: 0 15px;
+    height: 60px;
+  }
+
+  /* Munculkan tombol garis tiga */
+  .nav-mobile-btn {
+    display: block; 
+    order: 1; /* Di kiri */
+  }
+
+  .nav-logo-custom {
+    order: 2; /* Di tengah */
+    font-size: 1.1rem;
+    letter-spacing: 2px;
+  }
+
+  .nav-right {
+    order: 3; /* Di kanan */
+    gap: 15px;
+  }
+
+  /* Transformasi Menu Teks menjadi Overlay/Dropdown */
+  .nav-links-custom {
+    display: none; /* Sembunyi secara default */
+    flex-direction: column;
+    position: absolute;
+    top: 60px;
+    left: 0;
+    width: 100%;
+    background: #1a1810;
+    padding: 30px;
+    gap: 25px;
+    border-bottom: 1px solid #2a2820;
+    align-items: center;
+    box-shadow: 0 10px 30px rgba(0,0,0,0.8);
+  }
+
+  /* Class ini dipicu oleh state isMenuOpen di App.jsx */
+  .nav-links-custom.open {
+    display: flex !important;
+    animation: slideDown 0.3s ease-out;
+  }
+
+  .nav-link-custom {
+    font-size: 13px;
+    width: 100%;
+    text-align: center;
+    padding: 10px 0;
+  }
+}
+
+/* Animasi Muncul Menu */
+@keyframes slideDown {
+  from { opacity: 0; transform: translateY(-10px); }
+  to { opacity: 1; transform: translateY(0); }
+}
+
+/* --- UTILITIES --- */
+.main-content {
+  min-height: calc(100vh - 70px);
+  width: 100%;
+}

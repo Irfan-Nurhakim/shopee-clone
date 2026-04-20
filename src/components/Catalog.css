@@ -1,0 +1,138 @@
+/* RESET GLOBAL: Menghapus spasi bawaan browser agar mentok ke tepian */
+html, body, #root {
+  margin: 0;
+  padding: 0;
+  width: 100%;
+  min-height: 100vh;
+  background-color: #111010;
+  overflow-x: hidden; /* Mencegah scroll horizontal */
+}
+
+.page-container {
+  display: flex;
+  flex-direction: column;
+  width: 100%;
+  min-height: 100vh;
+  background: #111010;
+  font-family: 'Inter', sans-serif; /* Gunakan font bersih */
+}
+
+/* NAVBAR: Dibuat Full Width */
+.navbar-custom {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  padding: 0 5%;
+  height: 60px;
+  background: #111010;
+  border-bottom: 0.5px solid #2a2820;
+  position: sticky;
+  top: 0;
+  z-index: 100;
+}
+
+.nav-logo-custom { font-size: 1.2rem; font-weight: 700; color: #C9A84C; letter-spacing: 0.2em; }
+
+/* LAYOUT UTAMA */
+.layout-custom {
+  display: flex;
+  width: 100%;
+  flex: 1;
+}
+
+/* SIDEBAR: Hilang di HP, Muncul di Desktop */
+.sidebar-custom {
+  width: 200px;
+  background: #151412;
+  border-right: 0.5px solid #2a2820;
+  padding: 24px;
+  display: none; /* Default sembunyi */
+}
+
+@media (min-width: 1024px) {
+  .sidebar-custom { display: block; }
+}
+
+/* GRID KATALOG: Inti dari Responsivitas */
+.catalog-main {
+  flex: 1;
+  width: 100%;
+  padding: 16px; /* Jarak aman di dalam bodi */
+}
+
+.prod-grid-custom {
+  display: grid;
+  /* HP: 2 Kolom agar produk terlihat jelas namun tetap efisien */
+  grid-template-columns: repeat(2, 1fr); 
+  gap: 16px; 
+}
+
+/* Tablet: 3 Kolom */
+@media (min-width: 768px) {
+  .prod-grid-custom {
+    grid-template-columns: repeat(3, 1fr);
+    gap: 20px;
+    padding: 20px;
+  }
+}
+
+/* Desktop: 4 Kolom */
+@media (min-width: 1200px) {
+  .prod-grid-custom {
+    grid-template-columns: repeat(4, 1fr);
+    gap: 24px;
+  }
+}
+
+/* CARD PRODUK: Sentuhan Premium */
+.prod-card-custom {
+  background: #1a1810;
+  border: 0.5px solid #2a2820;
+  border-radius: 4px;
+  overflow: hidden;
+  transition: all 0.3s ease;
+}
+
+.prod-card-custom:hover {
+  border-color: #C9A84C;
+  transform: translateY(-4px);
+}
+
+.prod-img-wrap-custom {
+  aspect-ratio: 3/4;
+  background: #222018;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+}
+
+.prod-info-custom {
+  padding: 12px;
+}
+
+.prod-name-custom {
+  font-size: 11px;
+  font-weight: 500;
+  color: #e0d8c0;
+  text-transform: uppercase;
+  margin-bottom: 4px;
+}
+
+.prod-price-custom {
+  font-size: 13px;
+  font-weight: 700;
+  color: #C9A84C;
+}
+
+.add-btn-custom {
+  width: 100%;
+  margin-top: 10px;
+  padding: 8px 0;
+  background: transparent;
+  border: 0.5px solid #C9A84C;
+  color: #C9A84C;
+  font-size: 10px;
+  font-weight: bold;
+  cursor: pointer;
+  border-radius: 2px;
+}
